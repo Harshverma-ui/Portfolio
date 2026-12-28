@@ -1,0 +1,100 @@
+/* The orb is the switch. The hint doubles as a keyboard-accessible button. */
+#mode-switch{
+  position:absolute;z-index:3;left:39%;bottom:5%;height:48px;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;
+  color:#dddce0;font:500 10px/1.5 'Encode Sans',sans-serif;
+  letter-spacing:.105em;text-transform:uppercase;
+}
+#mode-switch svg{width:17px;height:17px;stroke:#ff9048;stroke-width:1.65;fill:none;stroke-linecap:round;transition:transform .5s var(--ease)}
+#mode-switch:hover svg{transform:rotate(40deg)}
+#mode-switch:hover{color:#fff}
+#mode-switch .tap,#mode-switch .moon,html.light #mode-switch .sun{display:none}
+html.light #mode-switch .moon{display:block}
+#orbit.over-core{cursor:pointer}
+@media(max-width:970px) and (min-width:761px){
+  #mode-switch{left:42%;font-size:9px;gap:6px}
+}
+@media(max-width:760px){
+  #mode-switch{left:50%;bottom:auto;top:calc(65% - min(52vw,26.5svh) - 44px);height:44px;font-size:10px}
+}
+@media(min-height:681px) and (max-height:815px) and (max-width:760px){
+  #mode-switch{top:calc(65% - min(52vw,26.5svh) - 28px)}
+}
+@media(max-height:680px) and (max-width:760px){
+  #mode-switch{top:calc(66% - 204px)}
+}
+@media(pointer:coarse),(max-width:760px){
+  #mode-switch .tap{display:inline}
+  #mode-switch .click{display:none}
+}
+
+/* Paper surfaces and copper accents. Keep physical objects and their labels paired. */
+html.light{
+  color-scheme:light;--bg:#f9f8f5;--ink:#17181b;--dim:#50515a;
+  --line:#24222742;--accent:#a8370b;--gold:#875510;
+  scrollbar-color:#85817c var(--bg);
+}
+.light :is(.orange,em){color:var(--gold)}
+.light :is(.label,.mono,.hint,.baseline,.spec,.toplinks){color:#42444c}
+.light .label:before,.light #rail a:is(:hover,.active):after{background:var(--gold)}
+.light #rail a{color:var(--ink);text-shadow:0 1px 3px var(--bg),0 0 5px var(--bg)}
+.light #rail a:after{background:#706d6a}
+.light header.compact{background:#faf9f5ec}
+.light #menu{background:#ffffffad}
+.light #landing{background:radial-gradient(ellipse 50% 70% at 65% 48%,#fff9ed,#edeae5 57%,var(--bg) 94%)}
+.light .sky{background:radial-gradient(ellipse 36% 12% at 65% 83%,#cf773226,transparent 75%)}
+.light .guide{border-color:#3f302734}
+.light .second:after{background:#544539}
+.light .stars{filter:brightness(.52);opacity:.44}
+.light .glow{opacity:.59}
+.light .system:before{opacity:.39}
+.light #mode-switch{color:#38383f}
+.light #mode-switch:hover{color:var(--accent)}
+.light #mode-switch svg{stroke:var(--gold)}
+.light :is(.scroll span,.round){border-color:#322e2a63}
+.light :is(.round:hover,.scroll:hover span){background:var(--accent);color:#fff}
+.light .stage{background:radial-gradient(ellipse at 72% 54%,#f0e0d0,transparent 58%)}
+.light :is(#about,#projects,#contact){background:radial-gradient(ellipse at center,#e7e4de,transparent 69%)}
+.light :is(.bio h2+p,.node p,article p){color:#393940}
+.light .screen .orange{color:#ffe09b}
+.light .case:after{background:#ff692e}
+.light #about .node{
+  background:linear-gradient(145deg,#fff,#f4f3f0) padding-box,
+    linear-gradient(145deg,#c3c0ba,#d3d0c9,#a09d98) border-box;
+  box-shadow:0 1px #aba9a6,0 3px #c6c4c1,0 4px #a09e99,0 18px 36px -12px #2d211c38;
+}
+.light .node small{color:var(--gold)}
+.light .shelf{box-shadow:0 30px 54px -15px #31292055,inset 0 2px 2px #fff6}
+.light .spine{color:#fffdf8}
+.light .spine:is(:nth-child(4),:nth-child(5)){color:#191919}
+.light .spine:focus-visible{outline-color:#ffe3a7}
+.light .card{box-shadow:0 16px 35px #241e1b52;color:white;filter:brightness(calc(1 - var(--a)*.16))}
+.light .card span{background:linear-gradient(transparent,#080809e8 65%,#080809fa)}
+.light .card strong{color:#ff955c}
+.light .wheel button{box-shadow:0 10px 25px #3b302839}
+.light .robot:before{background:radial-gradient(ellipse,#28201b55,transparent 70%)}
+.light .socials svg,.light .close{background:#fff}
+.light .word span[style*="color"]{color:var(--gold)!important}
+.light dialog{background:#faf9f6fa}
+.light dialog::backdrop{background:#e4e1dbee}
+.light .project .inside{scrollbar-color:var(--accent) #e3e0db}
+.light .project:has(.gallery > :nth-child(2)) article:after{color:#47464a}
+.light .source{background:#e9e6e0;color:var(--ink)}
+.light .icons img{background:linear-gradient(140deg,#fff,#e4e2dc)}
+@media(max-width:760px){
+  .light #landing{background:radial-gradient(ellipse 80% 48% at 50% 64%,#fff7e8,#ece9e4 63%,var(--bg))}
+}
+
+/* Split the moving orbit, the page and the transient accretion trails into layers. */
+html.eclipse #orbit{view-transition-name:gyroscope}
+html.eclipse :is(header,a,button){transition:none!important}
+#infall{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;view-transition-name:infall}
+html.eclipse::view-transition-group(*){animation:none}
+html.eclipse::view-transition-image-pair(*){isolation:isolate}
+html.eclipse::view-transition-old(*),html.eclipse::view-transition-new(*){
+  animation:none;mix-blend-mode:normal;
+}
+html.eclipse::view-transition-old(gyroscope),html.eclipse::view-transition-old(infall){display:none}
+html.eclipse::view-transition-group(gyroscope){z-index:2}
+html.eclipse::view-transition-group(infall){z-index:3}
+html.eclipse::view-transition-old(root){z-index:1}

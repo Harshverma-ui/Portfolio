@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Portfolio · 2026</title>
+<meta name="description" content="Explore Harsh Verma’s work in web development, robotics, Android and Python through an interactive portfolio.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="styles/base.css"><link rel="stylesheet" href="styles/sections.css">
+<link rel="stylesheet" href="styles/theme.css">
+<script src="scripts/theme.js"></script>
+<script defer src="scripts/content.js"></script><script defer src="scripts/site.js"></script><script defer src="scripts/orbit.js"></script>
+<script defer src="scripts/robot.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#landing"><img src="assets/mark.svg" alt="">Portfolio<span>®</span></a>
+<div class="toplinks"><a href="#about">About</a><a href="#projects">Work</a><a href="#contact">Contact</a></div>
+<button id="menu" aria-haspopup="dialog" aria-label="Open menu">Menu <i></i></button></header>
+<nav id="rail" aria-label="Section shortcuts"></nav>
+<main>
+<section id="landing" aria-label="Landing">
+ <div class="sky"></div><div class="stars"></div>
+ <div class="copy"><p class="label">Interactive portfolio &nbsp; / &nbsp; 2026</p>
+ <h1><span>What if</span><span>code came</span><span>to <em>life?</em></span></h1></div>
+ <div class="system">
+ <div class="guide"></div><div class="guide second"></div>
+ <div class="glow"></div>
+ <canvas id="orbit" tabindex="0" aria-label="Interactive gyroscope. Drag or use left and right arrows to rotate. Press Enter to change color mode."></canvas>
+ <div class="spec"><b></b> FIG. 01 &nbsp; / &nbsp; ORBIT</div>
+ </div>
+ <button type="button" id="mode-switch" aria-label="Switch to light mode">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+   <path class="moon" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+  </svg>
+  <span><span class="click">Click</span><span class="tap">Tap</span> orb for <span class="mode">light</span> mode</span>
+ </button>
+ <div class="baseline"><a class="scroll" href="#intro"><span>↓</span> Scroll to explore</a>
+ <span class="drag"><i>↔</i> Drag to rotate</span>
+ <button id="motion" aria-label="Pause motion"><i></i><span>Motion on</span></button></div>
+</section>
+<section id="intro" aria-label="Intro"><div class="stage">
+ <div class="bio reveal"><p class="label">01 &nbsp; / &nbsp; Introduction</p><h2>Harsh<br><em>Verma</em></h2>
+ <p>Web Developer & Computer Science Student, &amp; aspiring to become an AI Security Engineer. Passionate about building intelligent systems and securing the technology behind them.</p><div class="mono">New Delhi, India &nbsp; · &nbsp; <time></time> IST</div></div>
+ <div class="computer"><div class="case"><div class="screen"><div class="pixels"></div><span>Who<br>am I<span class="orange">?</span></span></div><div class="vents"></div></div><div class="keyboard"></div></div>
+</div></section>
+<section id="about" aria-label="About me">
+ <p class="label">02 &nbsp; / &nbsp; About me</p>
+ <div class="network"><svg aria-hidden="true"></svg>
+ <article class="node reveal"><img src="assets/work/profile-photo.jpg" alt="Harsh Verma" loading="lazy"><div><h3>Who am I?</h3><p>I'm Harsh, a B.Tech student in Computer Science Engineering and a Web Developer. I enjoy turning ideas into real-world applications through code, with a growing interest in AI engineering and cybersecurity. My goal is to build intelligent systems and eventually specialize in AI security.</p></div></article>
+ <article class="node reveal"><h3>What am I?</h3><small>Profession</small><p>I'm a Web Developer with hands-on experience building websites and digital solutions for clients. I enjoy turning ideas into functional, user-focused applications and continuously expanding my technical skills.</p><small>What I’m learning</small><p>Software engineering, data structures and algorithms, and AI engineering, with a growing focus on intelligent systems and AI-powered applications.</p></article>
+ <article class="node reveal"><h3>What do I do?</h3><small>What I’m working on</small><p>
+    Building websites and client solutions as a Web Developer while strengthening my software engineering fundamentals and exploring AI engineering. My focus is on writing better code, solving complex problems, and building intelligent applications.
+ </p><small>What I’ve done</small><div><a href="#skills">Skills ↘</a> <a href="#projects">Projects ↘</a></div></article>
+ </div>
+</section>
+<section id="skills" aria-label="Skills">
+ <p class="label">03 &nbsp; / &nbsp; Skills</p><h2 class="reveal">My <em>bookshelf.</em></h2>
+ <div class="shelf"></div><p class="hint">Select a spine to open a book</p>
+</section>
+<section id="projects" aria-label="Project showcase">
+ <p class="label">04 &nbsp; / &nbsp; Project showcase</p><h2 class="reveal">Selected <em>work.</em></h2>
+ <div class="deck" aria-label="Project carousel"></div>
+ <div class="controls"><button aria-label="Previous project" class="round">←</button><div aria-live="polite"><small></small><h3></h3></div><button aria-label="Next project" class="round">→</button></div>
+ <p class="hint">Drag to browse &nbsp; / &nbsp; Tap to open</p>
+</section>
+<section id="certificates" aria-label="Certificates">
+ <p class="label">05 &nbsp; / &nbsp; Certificates</p><div class="wheel"><div><h2>Certifi<em>cates.</em></h2><p class="hint">Select to view</p></div></div>
+</section>
+<section id="contact" aria-label="Contact">
+ <p class="label">06 &nbsp; / &nbsp; Contact</p>
+ <h2 class="reveal">Let’s <em>talk.</em></h2>
+ <div class="robot" aria-hidden="true">
+  <canvas id="robot-head"></canvas>
+ </div>
+ <div class="socials"></div>
+</section>
+<footer id="footer" aria-label="Footer">
+ <div class="info"><div><p class="label">Harsh Verma</p><p>New Delhi, India</p><a href="mailto:harsh19verma1987@gmail.com">harsh19verma1987@gmail.com</a></div>
+ <div><a href="#about">About me</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a></div><a class="round" aria-label="Back to top" href="#landing">↑</a></div>
+ <div class="word" aria-label="Harsh Verma"></div>
+ <div class="mono">© 2026 Harsh Verma <span>Built for the web</span></div>
+</footer>
+</main>
+<dialog id="viewer"><button class="round close" aria-label="Close">×</button><div class="inside"></div></dialog>
+</body></html>
